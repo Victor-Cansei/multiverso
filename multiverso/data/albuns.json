@@ -1,0 +1,26 @@
+[
+  {
+    "id": "album-1",
+    "titulo": "For Emma",
+    "artista": "Bon Iver",
+    "ano": 2008,
+    "genero": "",
+    "formato_arquivo": "FLAC / MP3",
+    "capa": "https://i.scdn.co/image/ab67616d0000b273bf7c317a63c4f128b8823406",
+    "notas": "",
+    "drive_url": "",
+    "drive_tipo": "pasta"
+  },
+  {
+    "id": "album-2",
+    "titulo": "In the Aeroplane Over the Sea",
+    "artista": "Neutral Milk Hotel",
+    "ano": 1998,
+    "genero": "",
+    "formato_arquivo": "FLAC / MP3",
+    "capa": "https://i.scdn.co/image/ab67616d0000b2739776cbf7cae87ba91a37e841",
+    "notas": "",
+    "drive_url": "",
+    "drive_tipo": "pasta"
+  }
+]

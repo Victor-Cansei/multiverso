@@ -1,0 +1,26 @@
+[
+  {
+    "id": "game-1",
+    "titulo": "Elden Ring",
+    "plataforma": "PlayStation 5",
+    "horas": 120,
+    "progresso": 100,
+    "status": "Platinado",
+    "capa": "https://preview.redd.it/ultra-high-quality-elden-ring-poster-7350x10392-v0-ow18c13yni571.jpg?width=1225&format=pjpg&auto=webp&s=54724e78959b07681d3227926c5dd16eb7640eba",
+    "notas": "",
+    "drive_url": "",
+    "drive_tipo": "pasta"
+  },
+  {
+    "id": "game-2",
+    "titulo": "Cyberpunk 2077",
+    "plataforma": "PC / Steam",
+    "horas": 45,
+    "progresso": 60,
+    "status": "60% Concluído",
+    "capa": "https://i.redd.it/g1j26m14w83e1.jpeg",
+    "notas": "",
+    "drive_url": "",
+    "drive_tipo": "pasta"
+  }
+]

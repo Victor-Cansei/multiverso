@@ -1,0 +1,26 @@
+[
+  {
+    "id": "curso-1",
+    "titulo": "Desenvol. Web Completo",
+    "plataforma": "Udemy / Prof. João Silva",
+    "status": "Em Andamento",
+    "progresso": 56,
+    "detalhe_principal": "Módulo Atual: JavaScript Avançado",
+    "detalhe_secundario": "Carga Horária: 45h de 80h concluídas",
+    "notas": "",
+    "drive_url": "",
+    "drive_tipo": "pasta"
+  },
+  {
+    "id": "curso-2",
+    "titulo": "Fundamentos de UX/UI Design",
+    "plataforma": "Coursera / Google",
+    "status": "Finalizado",
+    "progresso": 100,
+    "detalhe_principal": "Certificado: Emitido em Agosto/2023",
+    "detalhe_secundario": "Nota Final: 98%",
+    "notas": "",
+    "drive_url": "",
+    "drive_tipo": "pasta"
+  }
+]

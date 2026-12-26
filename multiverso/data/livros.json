@@ -1,0 +1,24 @@
+[
+  {
+    "id": "livro-1",
+    "titulo": "O Senhor dos Anéis: A Sociedade do Anel",
+    "autor": "J.R.R. Tolkien",
+    "paginas": 576,
+    "formato_arquivo": "PDF / EPUB",
+    "sinopse": "Um hobbit recebe a tarefa de destruir um anel mágico para salvar a Terra-Média.",
+    "capa": "https://m.media-amazon.com/images/I/81SM0D5+DwL._AC_UF1000,1000_QL80_.jpg",
+    "drive_url": "",
+    "drive_tipo": "arquivo"
+  },
+  {
+    "id": "livro-2",
+    "titulo": "Duna",
+    "autor": "Frank Herbert",
+    "paginas": 680,
+    "formato_arquivo": "PDF / EPUB",
+    "sinopse": "A jornada de Paul Atreides no perigoso planeta deserto de Arrakis.",
+    "capa": "https://m.media-amazon.com/images/I/81zN7udGRUL.jpg",
+    "drive_url": "",
+    "drive_tipo": "arquivo"
+  }
+]

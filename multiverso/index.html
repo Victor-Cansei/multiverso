@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Início — O Multiverso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="hub">
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a14.5 14.5 0 0 0 0 18 14.5 14.5 0 0 0 0-18"/><path d="M3 12h18"/></svg></span>
+        <span>O Multiverso</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a class="nav-link" data-nav="hub" href="index.html">Início</a>
+        <a class="nav-link" data-nav="hqs" href="hqs.html">HQs</a>
+        <a class="nav-link" data-nav="albuns" href="albuns.html">Álbuns</a>
+        <a class="nav-link" data-nav="filmes" href="filmes.html">Filmes</a>
+        <a class="nav-link" data-nav="series" href="series.html">Séries</a>
+        <a class="nav-link" data-nav="livros" href="livros.html">Livros</a>
+        <a class="nav-link" data-nav="tablaturas" href="tablaturas.html">Tablaturas</a>
+        <a class="nav-link" data-nav="games" href="games.html">Games</a>
+        <a class="nav-link" data-nav="cursos" href="cursos.html">Cursos</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Alternar tema"></button>
+        <button type="button" class="icon-btn mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false"></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Menu móvel">
+      <a class="nav-link" data-nav="hub" href="index.html">Início</a>
+      <a class="nav-link" data-nav="hqs" href="hqs.html">HQs</a>
+      <a class="nav-link" data-nav="albuns" href="albuns.html">Álbuns</a>
+      <a class="nav-link" data-nav="filmes" href="filmes.html">Filmes</a>
+      <a class="nav-link" data-nav="series" href="series.html">Séries</a>
+      <a class="nav-link" data-nav="livros" href="livros.html">Livros</a>
+      <a class="nav-link" data-nav="tablaturas" href="tablaturas.html">Tablaturas</a>
+      <a class="nav-link" data-nav="games" href="games.html">Games</a>
+      <a class="nav-link" data-nav="cursos" href="cursos.html">Cursos</a>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Acervo Privado · Google Drive Restrito</div>
+      <h1 class="hero-title">O Multiverso</h1>
+      <p class="hero-desc">Central unificada de quadrinhos, música, cinema, literatura, jogos e estudos — pronta para GitHub Pages.</p>
+
+      <div class="global-search-wrap">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="globalSearch" class="global-search-input" placeholder="Buscar em todas as coleções (ex.: Batman, Bon Iver, Duna...)" autocomplete="off">
+        <div id="globalResults" class="global-results" role="listbox"></div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-card">
+          <div class="stat-value" id="statTotalItens">—</div>
+          <div class="stat-label">Itens catalogados</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statTotalCategorias">8</div>
+          <div class="stat-label">Coleções</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statTotalDrive">—</div>
+          <div class="stat-label">Links no Drive</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hub-grid" aria-label="Coleções do acervo">
+      <a href="hqs.html" class="hub-card card-hqs">
+        <div class="hub-card-top">
+          <div class="hub-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="m9 9 2 2 4-4"/></svg></div>
+          <span class="hub-arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+        </div>
+        <div class="hub-card-body">
+          <h2 class="hub-card-title">HQs</h2>
+          <p class="hub-card-desc">Quadrinhos, cronologias e edições em CBZ para leitura.</p>
+        </div>
+        <div class="hub-card-meta">
+          <span data-stat-count="hqs">— itens</span>
+          <span class="drive-mini-pill" data-stat-drive="hqs">Drive</span>
+        </div>
+      </a>
+      <a href="albuns.html" class="hub-card card-albuns">
+        <div class="hub-card-top">
+          <div class="hub-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2a10 10 0 0 1 7.07 2.93"/></svg></div>
+          <span class="hub-arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+        </div>
+        <div class="hub-card-body">
+          <h2 class="hub-card-title">Álbuns</h2>
+          <p class="hub-card-desc">Discoteca pessoal com edições organizadas por ano.</p>
+        </div>
+        <div class="hub-card-meta">
+          <span data-stat-count="albuns">— itens</span>
+          <span class="drive-mini-pill" data-stat-drive="albuns">Drive</span>
+        </div>
+      </a>
+      <a href="filmes.html" class="hub-card card-filmes">
+        <div class="hub-card-top">
+          <div class="hub-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4"/></svg></div>
+          <span class="hub-arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+        </div>
+        <div class="hub-card-body">
+          <h2 class="hub-card-title">Filmes</h2>
+          <p class="hub-card-desc">Animações, universos DC e acervo em alta definição.</p>
+        </div>
+        <div class="hub-card-meta">
+          <span data-stat-count="filmes">— itens</span>
+          <span class="drive-mini-pill" data-stat-drive="filmes">Drive</span>
+        </div>
+      </a>
+      <a href="series.html" class="hub-card card-series">
+        <div class="hub-card-top">
+          <div class="hub-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="15" x="2" y="7" rx="2"/><polyline points="17 2 12 7 7 2"/></svg></div>
+          <span class="hub-arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+        </div>
+        <div class="hub-card-body">
+          <h2 class="hub-card-title">Séries</h2>
+          <p class="hub-card-desc">Temporadas, gêneros e status de acompanhamento.</p>
+        </div>
+        <div class="hub-card-meta">
+          <span data-stat-count="series">— itens</span>
+          <span class="drive-mini-pill" data-stat-drive="series">Drive</span>
+        </div>
+      </a>
+      <a href="livros.html" class="hub-card card-livros">
+        <div class="hub-card-top">
+          <div class="hub-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></div>
+          <span class="hub-arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+        </div>
+        <div class="hub-card-body">
+          <h2 class="hub-card-title">Livros</h2>
+          <p class="hub-card-desc">Biblioteca curada com arquivos em PDF e EPUB.</p>
+        </div>
+        <div class="hub-card-meta">
+          <span data-stat-count="livros">— itens</span>
+          <span class="drive-mini-pill" data-stat-drive="livros">Drive</span>
+        </div>
+      </a>
+      <a href="tablaturas.html" class="hub-card card-tablaturas">
+        <div class="hub-card-top">
+          <div class="hub-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+          <span class="hub-arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+        </div>
+        <div class="hub-card-body">
+          <h2 class="hub-card-title">Tablaturas</h2>
+          <p class="hub-card-desc">Partituras, afinações e repertório por instrumento.</p>
+        </div>
+        <div class="hub-card-meta">
+          <span data-stat-count="tablaturas">— itens</span>
+          <span class="drive-mini-pill" data-stat-drive="tablaturas">Drive</span>
+        </div>
+      </a>
+      <a href="games.html" class="hub-card card-games">
+        <div class="hub-card-top">
+          <div class="hub-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg></div>
+          <span class="hub-arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+        </div>
+        <div class="hub-card-body">
+          <h2 class="hub-card-title">Games</h2>
+          <p class="hub-card-desc">Biblioteca de jogos, horas registradas e progresso.</p>
+        </div>
+        <div class="hub-card-meta">
+          <span data-stat-count="games">— itens</span>
+          <span class="drive-mini-pill" data-stat-drive="games">Drive</span>
+        </div>
+      </a>
+      <a href="cursos.html" class="hub-card card-cursos">
+        <div class="hub-card-top">
+          <div class="hub-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></div>
+          <span class="hub-arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+        </div>
+        <div class="hub-card-body">
+          <h2 class="hub-card-title">Cursos</h2>
+          <p class="hub-card-desc">Trilhas de aprendizado, carga horária e certificados.</p>
+        </div>
+        <div class="hub-card-meta">
+          <span data-stat-count="cursos">— itens</span>
+          <span class="drive-mini-pill" data-stat-drive="cursos">Drive</span>
+        </div>
+      </a>
+    </section>
+
+    <div class="drive-notice">
+      <div class="drive-notice-left">
+        <div class="drive-notice-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <p id="driveNoticeText">Os arquivos são armazenados no Google Drive com acesso restrito. Para baixar, entre com uma conta Google autorizada.</p>
+      </div>
+      <span class="tag tag-soft">noindex · privado</span>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    O Multiverso · Catálogo estático pronto para GitHub Pages · Arquivos protegidos no Google Drive (acesso restrito).
+  </footer>
+
+  <script src="data/bundle.js"></script>
+  <script src="assets/js/drive.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/catalog.js"></script>
+</body>
+</html>

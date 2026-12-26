@@ -1,0 +1,24 @@
+[
+  {
+    "id": "serie-1",
+    "titulo": "Stranger Things",
+    "temporadas": "4 Temporadas",
+    "genero": "Ficção Científica",
+    "status": "Aguardando Nova Temporada",
+    "capa": "https://m.media-amazon.com/images/M/MV5BN2IzYzBiOTQtNGZmMi00NDI5LTgxMzMtN2EzZjA1NjhlOGMxXkEyXkFqcGdeQXVyNjAwNDUxODI@._V1_.jpg",
+    "sinopse": "",
+    "drive_url": "",
+    "drive_tipo": "pasta"
+  },
+  {
+    "id": "serie-2",
+    "titulo": "Game of Thrones",
+    "temporadas": "8 Temporadas",
+    "genero": "Fantasia Épica",
+    "status": "Finalizada",
+    "capa": "https://m.media-amazon.com/images/M/MV5BYTRiNDQwYzAtMzVlZS00NTI5LWJjYjUtMzkwNTUzMWMxZTllXkEyXkFqcGdeQXVyNDIzMzcwNjc@._V1_FMjpg_UX1000_.jpg",
+    "sinopse": "",
+    "drive_url": "",
+    "drive_tipo": "pasta"
+  }
+]
