@@ -22,5 +22,17 @@
     "streaming_plataforma": "spotify",
     "streaming_url": "https://open.spotify.com/intl-pt/album/17q5eeNk3HAjX1gzQnkTX7?si=kvnM3y9NQkm-nzr4bJyG-g",
     "youtube_url": "https://youtube.com/playlist?list=OLAK5uy_l2yhuIVgr6_T_YbK93xECF0aYY9_Fn-JY&si=3PSBVgYvd9U75DbM"
+  },
+    {
+    "id": "album-3",
+    "titulo": "Piano Man",
+    "artista": "Billy Joel",
+    "ano": 1973,
+    "genero": "Pop Rock",
+    "capa": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02d0dcb5ee1892ca91df2b4c69",
+    "notas": "",
+    "streaming_plataforma": "spotify",
+    "streaming_url": "https://open.spotify.com/intl-pt/album/77ErLrVvYETIlQJHAwhfIH?si=Pv9r2X3VTp6AyAJZEF-CTA",
+    "youtube_url": "https://www.youtube.com/watch?v=Ng5n9Kgdfb4&list=OLAK5uy_ncwOYVA4HfGvjNq3YVtV27lnWtGzdChvg"
   }
 ]
