@@ -5,7 +5,7 @@
 (function () {
   const COLLECTIONS = [
     { key: 'hqs',        file: 'hqs.html',        label: 'HQs',        desc: 'Quadrinhos, arcos clássicos e arquivos CBZ.' },
-    { key: 'albuns',     file: 'albuns.html',     label: 'Álbuns',     desc: 'Discoteca pessoal com edições em FLAC / MP3.' },
+    { key: 'albuns',     file: 'albuns.html',     label: 'Álbuns',     desc: 'Discoteca pessoal com links externos para ouvir.' },
     { key: 'filmes',     file: 'filmes.html',     label: 'Filmes',     desc: 'Animações, clássicos e longas catalogados.' },
     { key: 'series',     file: 'series.html',     label: 'Séries',     desc: 'Temporadas, gêneros e status de acompanhamento.' },
     { key: 'livros',     file: 'livros.html',     label: 'Livros',     desc: 'Biblioteca pessoal com edições em PDF / EPUB.' },
@@ -30,6 +30,37 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  function safeHttpUrl(url) {
+    const raw = String(url ?? '').trim();
+    if (!raw) return '';
+    try {
+      const parsed = new URL(raw);
+      return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : '';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function getAlbumStreaming(item) {
+    const primaryUrl = safeHttpUrl(item.streaming_url) || safeHttpUrl(item.youtube_url);
+    const youtubeUrl = safeHttpUrl(item.youtube_url);
+    const detectedPlatform = (primaryUrl.includes('youtube.com') || primaryUrl.includes('youtu.be')) ? 'youtube' : 'spotify';
+    const platform = String(item.streaming_plataforma || detectedPlatform).toLowerCase();
+    const label = platform === 'youtube' ? 'YouTube' : 'Spotify';
+    return {
+      available: Boolean(primaryUrl),
+      primaryUrl,
+      youtubeUrl: youtubeUrl && youtubeUrl !== primaryUrl ? youtubeUrl : '',
+      platform,
+      label
+    };
+  }
+
+  function isItemReady(item, pageKey) {
+    if (pageKey === 'albuns') return getAlbumStreaming(item).available;
+    return window.DriveHelper.parse(item.drive_url, item.drive_tipo).available;
   }
 
   function coverHTML(src, title, extraClass = '') {
@@ -59,8 +90,8 @@
     return bundle[key] ?? (key === 'config' ? {} : []);
   }
 
-  function countDriveReady(items) {
-    return items.filter(it => window.DriveHelper.parse(it.drive_url, it.drive_tipo).available).length;
+  function countDriveReady(items, pageKey) {
+    return items.filter(it => isItemReady(it, pageKey)).length;
   }
 
   /* ========================================================================
@@ -76,15 +107,20 @@
       const items = await loadJson(col.key);
       allData[col.key] = Array.isArray(items) ? items : [];
       totalItens += allData[col.key].length;
-      totalDrive += countDriveReady(allData[col.key]);
+
+      const ready = countDriveReady(allData[col.key], col.key);
+      totalDrive += ready;
 
       const countEl = document.querySelector(`[data-stat-count="${col.key}"]`);
       const driveEl = document.querySelector(`[data-stat-drive="${col.key}"]`);
-      const ready = countDriveReady(allData[col.key]);
 
       if (countEl) countEl.textContent = `${allData[col.key].length} ${allData[col.key].length === 1 ? 'item' : 'itens'}`;
       if (driveEl) {
-        driveEl.textContent = ready > 0 ? `${ready} no Drive` : 'Drive pendente';
+        if (col.key === 'albuns') {
+          driveEl.textContent = ready > 0 ? `${ready} com link` : 'Link pendente';
+        } else {
+          driveEl.textContent = ready > 0 ? `${ready} no Drive` : 'Drive pendente';
+        }
         if (ready > 0) driveEl.classList.add('ready');
       }
     }));
@@ -156,7 +192,7 @@
   }
 
   /* ========================================================================
-     MODAL UNIFICADO DE DETALHES + GOOGLE DRIVE
+     MODAL UNIFICADO DE DETALHES + GOOGLE DRIVE / STREAMING
      ======================================================================== */
   function ensureModal() {
     let overlay = document.getElementById('detailModal');
@@ -257,7 +293,8 @@
       addSpec('Artista', item.artista);
       addSpec('Ano', item.ano);
       addSpec('Gênero', item.genero);
-      addSpec('Formato', item.formato_arquivo);
+      const stream = getAlbumStreaming(item);
+      if (stream.available) addSpec('Plataforma', stream.label);
     } else if (pageKey === 'filmes') {
       addSpec('Direção', item.diretor);
       addSpec('Universo', item.categoria ? item.categoria.toUpperCase() : '');
@@ -300,28 +337,53 @@
       specsEl.style.display = 'none';
     }
 
-    // Painel Google Drive (Acesso Restrito)
-    const drive = window.DriveHelper.parse(item.drive_url, item.drive_tipo);
-    if (drive.available) {
-      driveEl.className = 'drive-box';
-      const primaryBtn = drive.downloadUrl
-        ? `<a href="${esc(drive.downloadUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${SVG.download} Baixar do Drive</a>`
-        : '';
-      const secondaryBtn = `<a href="${esc(drive.viewUrl)}" target="_blank" rel="noopener noreferrer" class="btn ${drive.downloadUrl ? 'btn-secondary' : 'btn-primary'}">${drive.isFolder ? SVG.folder : SVG.external} ${drive.isFolder ? 'Abrir pasta no Drive' : 'Abrir no Drive'}</a>`;
-      driveEl.innerHTML = `
-        <div class="drive-box-head">${SVG.lock} Arquivo hospedado no Google Drive (acesso restrito)</div>
-        <p class="drive-box-note">Para visualizar ou baixar, faça login na conta Google autorizada a acessar esta coleção.</p>
-        <div class="drive-actions">${primaryBtn}${secondaryBtn}</div>
-      `;
+    // Painel Streaming (Álbuns) ou Google Drive (demais coleções)
+    if (pageKey === 'albuns') {
+      const stream = getAlbumStreaming(item);
+      if (stream.available) {
+        driveEl.className = 'drive-box';
+        const primaryBtn = `<a href="${esc(stream.primaryUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${SVG.external} Ouvir no ${esc(stream.label)}</a>`;
+        const ytBtn = stream.youtubeUrl
+          ? `<a href="${esc(stream.youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">${SVG.external} Ouvir no YouTube</a>`
+          : '';
+        driveEl.innerHTML = `
+          <div class="drive-box-head">Streaming externo</div>
+          <p class="drive-box-note">Arquivos de áudio não ficam disponíveis para download neste portal.</p>
+          <div class="drive-actions">${primaryBtn}${ytBtn}</div>
+        `;
+      } else {
+        driveEl.className = 'drive-box unavailable';
+        driveEl.innerHTML = `
+          <div class="drive-box-head">Streaming — link ainda não vinculado</div>
+          <p class="drive-box-note">Adicione <code>streaming_url</code> (Spotify ou YouTube) em <code>data/albuns.json</code> e sincronize o <code>bundle.js</code>.</p>
+          <div class="drive-actions">
+            <button type="button" class="btn btn-secondary is-disabled" disabled>${SVG.external} Link indisponível</button>
+          </div>
+        `;
+      }
     } else {
-      driveEl.className = 'drive-box unavailable';
-      driveEl.innerHTML = `
-        <div class="drive-box-head">${SVG.lock} Google Drive — link ainda não vinculado</div>
-        <p class="drive-box-note">Adicione o link ou ID compartilhado no arquivo <code>data/${esc(pageKey)}.json</code> (ou via <code>scripts/gerenciar_catalogo.py</code>) para liberar o botão de download restrito.</p>
-        <div class="drive-actions">
-          <button type="button" class="btn btn-secondary is-disabled" disabled>${SVG.download} Download indisponível</button>
-        </div>
-      `;
+      const drive = window.DriveHelper.parse(item.drive_url, item.drive_tipo);
+      if (drive.available) {
+        driveEl.className = 'drive-box';
+        const primaryBtn = drive.downloadUrl
+          ? `<a href="${esc(drive.downloadUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${SVG.download} Baixar do Drive</a>`
+          : '';
+        const secondaryBtn = `<a href="${esc(drive.viewUrl)}" target="_blank" rel="noopener noreferrer" class="btn ${drive.downloadUrl ? 'btn-secondary' : 'btn-primary'}">${drive.isFolder ? SVG.folder : SVG.external} ${drive.isFolder ? 'Abrir pasta no Drive' : 'Abrir no Drive'}</a>`;
+        driveEl.innerHTML = `
+          <div class="drive-box-head">${SVG.lock} Arquivo hospedado no Google Drive (acesso restrito)</div>
+          <p class="drive-box-note">Para visualizar ou baixar, faça login na conta Google autorizada a acessar esta coleção.</p>
+          <div class="drive-actions">${primaryBtn}${secondaryBtn}</div>
+        `;
+      } else {
+        driveEl.className = 'drive-box unavailable';
+        driveEl.innerHTML = `
+          <div class="drive-box-head">${SVG.lock} Google Drive — link ainda não vinculado</div>
+          <p class="drive-box-note">Adicione o link ou ID compartilhado no arquivo <code>data/${esc(pageKey)}.json</code> (ou via <code>scripts/gerenciar_catalogo.py</code>) para liberar o botão de download restrito.</p>
+          <div class="drive-actions">
+            <button type="button" class="btn btn-secondary is-disabled" disabled>${SVG.download} Download indisponível</button>
+          </div>
+        `;
+      }
     }
 
     overlay.classList.add('open');
@@ -331,7 +393,12 @@
   /* ========================================================================
      RENDERIZADORES POR COLEÇÃO
      ======================================================================== */
-  function quickDownloadButton(item) {
+  function quickDownloadButton(item, pageKey) {
+    if (pageKey === 'albuns') {
+      const stream = getAlbumStreaming(item);
+      if (!stream.available) return '';
+      return `<a href="${esc(stream.primaryUrl)}" target="_blank" rel="noopener noreferrer" class="quick-dl-btn" title="Ouvir no ${esc(stream.label)}" onclick="event.stopPropagation()">${SVG.external}</a>`;
+    }
     const drive = window.DriveHelper.parse(item.drive_url, item.drive_tipo);
     if (!drive.available) return '';
     const href = drive.downloadUrl || drive.viewUrl;
@@ -340,7 +407,7 @@
   }
 
   function renderCard(item, pageKey) {
-    const drive = window.DriveHelper.parse(item.drive_url, item.drive_tipo);
+    const drive = pageKey === 'albuns' ? { available: false } : window.DriveHelper.parse(item.drive_url, item.drive_tipo);
     const pendingClass = item.pendente ? 'is-pending' : '';
 
     if (pageKey === 'hqs') {
@@ -353,7 +420,7 @@
                 <span class="tag tag-accent">${esc(item.edicao)}</span>
                 ${item.pendente ? '<span class="tag tag-warning">Pendente</span>' : ''}
               </div>
-              ${quickDownloadButton(item)}
+              ${quickDownloadButton(item, pageKey)}
             </div>
           </div>
           <div class="media-body">
@@ -378,7 +445,7 @@
                 <div class="badge-group">
                   ${item.ano ? `<span class="tag">${esc(item.ano)}</span>` : ''}
                 </div>
-                ${quickDownloadButton(item)}
+                ${quickDownloadButton(item, pageKey)}
               </div>
             </div>
           </div>
@@ -401,7 +468,7 @@
                 ${item.resolucao ? `<span class="tag">${esc(item.resolucao)}</span>` : ''}
                 ${item.pendente ? '<span class="tag tag-warning">Em cadastro</span>' : ''}
               </div>
-              ${quickDownloadButton(item)}
+              ${quickDownloadButton(item, pageKey)}
             </div>
           </div>
           <div class="media-body">
@@ -424,7 +491,7 @@
               <div class="badge-group">
                 <span class="tag ${/finaliz/i.test(item.status) ? 'tag-success' : 'tag-accent'}">${esc(item.status)}</span>
               </div>
-              ${quickDownloadButton(item)}
+              ${quickDownloadButton(item, pageKey)}
             </div>
           </div>
           <div class="media-body">
@@ -447,7 +514,7 @@
               <div class="badge-group">
                 ${item.formato_arquivo ? `<span class="tag">${esc(item.formato_arquivo)}</span>` : ''}
               </div>
-              ${quickDownloadButton(item)}
+              ${quickDownloadButton(item, pageKey)}
             </div>
           </div>
           <div class="media-body">
@@ -492,7 +559,7 @@
               <div class="badge-group">
                 <span class="tag">${esc(item.plataforma)}</span>
               </div>
-              ${quickDownloadButton(item)}
+              ${quickDownloadButton(item, pageKey)}
             </div>
           </div>
           <div class="media-body">
@@ -556,8 +623,8 @@
 
     if (!grid) return;
 
-    // Botão da pasta principal do Drive no header
-    if (folderBtn && config.pastas_drive && config.pastas_drive[pageKey]) {
+    // Botão da pasta principal do Drive no header (ignorado em álbuns)
+    if (folderBtn && pageKey !== 'albuns' && config.pastas_drive && config.pastas_drive[pageKey]) {
       const folder = window.DriveHelper.parse(config.pastas_drive[pageKey], 'pasta');
       if (folder.available) {
         folderBtn.href = folder.viewUrl;
@@ -568,7 +635,7 @@
     // Constrói filtros dinâmicos com base nos dados reais
     let activeFilter = 'todos';
     const filterDefs = [{ id: 'todos', label: 'Todos' }];
-    const hasDrive = items.some(it => window.DriveHelper.parse(it.drive_url, it.drive_tipo).available);
+    const hasReady = items.some(it => isItemReady(it, pageKey));
     const hasPending = items.some(it => it.pendente);
 
     if (pageKey === 'hqs') {
@@ -588,7 +655,13 @@
       plats.forEach(p => filterDefs.push({ id: `plat:${p}`, label: p }));
     }
 
-    if (hasDrive) filterDefs.push({ id: 'drive:sim', label: '🔒 No Drive' });
+    if (hasReady) {
+      if (pageKey === 'albuns') {
+        filterDefs.push({ id: 'stream:sim', label: 'Com link' });
+      } else {
+        filterDefs.push({ id: 'drive:sim', label: '🔒 No Drive' });
+      }
+    }
     if (hasPending) filterDefs.push({ id: 'pend:sim', label: 'Pendentes' });
 
     if (filterContainer) {
@@ -614,6 +687,7 @@
 
     function matchesFilter(it) {
       if (activeFilter === 'todos') return true;
+      if (activeFilter === 'stream:sim') return getAlbumStreaming(it).available;
       if (activeFilter === 'drive:sim') return window.DriveHelper.parse(it.drive_url, it.drive_tipo).available;
       if (activeFilter === 'pend:sim') return Boolean(it.pendente);
       if (activeFilter.startsWith('rot:')) return it.roteiro === activeFilter.slice(4);
@@ -665,8 +739,9 @@
       }
 
       if (counter) {
-        const driveCount = countDriveReady(items);
-        counter.textContent = `${list.length} de ${items.length} · ${driveCount} no Drive`;
+        const readyCount = countDriveReady(items, pageKey);
+        const label = pageKey === 'albuns' ? 'com link' : 'no Drive';
+        counter.textContent = `${list.length} de ${items.length} · ${readyCount} ${label}`;
       }
     }
 

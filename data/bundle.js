@@ -852,31 +852,31 @@ window.MULTIVERSO_DATA = {
     }
   ],
   "albuns": [
-    {
-      "id": "album-1",
-      "titulo": "For Emma",
-      "artista": "Bon Iver",
-      "ano": 2008,
-      "genero": "",
-      "formato_arquivo": "FLAC / MP3",
-      "capa": "https://i.scdn.co/image/ab67616d0000b273bf7c317a63c4f128b8823406",
-      "notas": "",
-      "drive_url": "",
-      "drive_tipo": "pasta"
-    },
-    {
-      "id": "album-2",
-      "titulo": "In the Aeroplane Over the Sea",
-      "artista": "Neutral Milk Hotel",
-      "ano": 1998,
-      "genero": "",
-      "formato_arquivo": "FLAC / MP3",
-      "capa": "https://i.scdn.co/image/ab67616d0000b2739776cbf7cae87ba91a37e841",
-      "notas": "",
-      "drive_url": "",
-      "drive_tipo": "pasta"
-    }
-  ],
+  {
+    "id": "album-1",
+    "titulo": "For Emma, Forever Ago",
+    "artista": "Bon Iver",
+    "ano": 2008,
+    "genero": "Indie Folk",
+    "capa": "https://i.scdn.co/image/ab67616d0000b273bf7c317a63c4f128b8823406",
+    "notas": "",
+    "streaming_plataforma": "spotify",
+    "streaming_url": "https://open.spotify.com/intl-pt/album/7EJ0OT5ZqybXxcYRa6mccM?si=mQxohDqqRxawMd0b5CZv9g",
+    "youtube_url": "https://youtube.com/playlist?list=OLAK5uy_mAWxeOHR1Vk1QbLM81k2wTBalzXEVrtLQ&si=w3O6-kgDfJgwRbN4"
+  },
+  {
+    "id": "album-2",
+    "titulo": "In the Aeroplane Over the Sea",
+    "artista": "Neutral Milk Hotel",
+    "ano": 1998,
+    "genero": "Indie Rock",
+    "capa": "https://i.scdn.co/image/ab67616d0000b2739776cbf7cae87ba91a37e841",
+    "notas": "",
+    "streaming_plataforma": "spotify",
+    "streaming_url": "https://open.spotify.com/intl-pt/album/17q5eeNk3HAjX1gzQnkTX7?si=kvnM3y9NQkm-nzr4bJyG-g",
+    "youtube_url": "https://youtube.com/playlist?list=OLAK5uy_l2yhuIVgr6_T_YbK93xECF0aYY9_Fn-JY&si=3PSBVgYvd9U75DbM"
+  }
+],
   "filmes": [
     {
       "id": "batman-mask-of-the-phantasm",
